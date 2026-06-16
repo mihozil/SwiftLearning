@@ -7,6 +7,7 @@
 
 import XCTest
 @testable import SwiftLearning
+import Testing
 
 final class SwiftLearningTests: XCTestCase {
 
@@ -32,5 +33,43 @@ final class SwiftLearningTests: XCTestCase {
             // Put the code you want to measure the time of here.
         }
     }
-
 }
+
+@Suite
+struct ModuleTests {
+    private let service = ProductService()
+    init() {
+        
+    }
+    
+    @Test
+    func testFetch() async throws {
+        let products = try await service.fetchProducts()
+        #expect(products.count>0)
+    }
+    
+    
+    @Test("Group by cate", arguments: [("Phone"),("Tablet")])
+    func testFilterByCategory(cate: String) async throws {
+        let products = try await service.filterByCategory(cate)
+        #expect(products.count>0)
+    }
+    
+    @Test
+    func testGroupByCategrory() async throws {
+        let group = try await service.groupByCate()
+        let cateKeys = ["Phone","Tablet","Computer"]
+        let cateValues = cateKeys.compactMap {
+            group[$0]
+        }
+        #expect(cateValues.count == cateKeys.count)
+    }
+    
+    @Test
+    func testTest() async throws {
+        let result = try await testStreamNotification()
+        let expect = [1,2,3]
+        #expect(result == expect)
+    }
+}
+
