@@ -29,9 +29,23 @@
 		A0FBEBF82F77767A00EB41A6 /* SwiftLearningUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SwiftLearningUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A0FBEC112F7787B300EB41A6 /* Exceptions for "SwiftLearning" folder in "SwiftLearningTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Module/Advance.swift,
+				Module/File.swift,
+			);
+			target = A0FBEBED2F77767A00EB41A6 /* SwiftLearningTests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A0FBEBE02F77767600EB41A6 /* SwiftLearning */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A0FBEC112F7787B300EB41A6 /* Exceptions for "SwiftLearning" folder in "SwiftLearningTests" target */,
+			);
 			path = SwiftLearning;
 			sourceTree = "<group>";
 		};

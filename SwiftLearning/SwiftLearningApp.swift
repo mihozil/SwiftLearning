@@ -9,9 +9,16 @@ import SwiftUI
 
 @main
 struct SwiftLearningApp: App {
+    var worker : WorkModule = WorkModule()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(worker: worker)
+                .onAppear {
+                    worker.startWork()
+                }
+                .onDisappear {
+                    
+                }
         }
     }
 }
